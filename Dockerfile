@@ -1,4 +1,4 @@
-# Groups A and B: Drain3 + PCA (Q-statistic) and Sentence-BERT + PCA (Q-statistic) on HDFS
+# Groups A, B and C: Drain3 + PCA (Q-statistic), Sentence-BERT + PCA (Q-statistic), fixed and online, on HDFS
 FROM python:3.12-slim
 
 # Print progress immediately and do not write .pyc files into the mounted project.
@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ src/
 COPY group_b/src/ group_b/src/
+COPY group_c/src/ group_c/src/
 
 # data/ and results/ are mounted from your computer at run time, not baked into the image.
 # Default run = the primary pipeline:

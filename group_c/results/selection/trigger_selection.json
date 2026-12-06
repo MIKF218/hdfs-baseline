@@ -1,0 +1,184 @@
+{
+  "rule": {
+    "eligible": "retention of the frozen model's alarms on clean data >= 0.95; clean alarm share <= frozen + 0.01; under every low/medium drift scenario, alarm share after onset <= frozen clean alarm share after onset + 0.01",
+    "choose": "lowest mean alarm share after onset over sudden_high, gradual_high; differences < 0.001 are ties, broken by fewer refits, then larger trigger",
+    "labels_used": false,
+    "test_data_used": false
+  },
+  "frozen_clean_alarm_share": 0.030544638820297013,
+  "frozen_clean_alarm_share_after_onset": 0.03164918048638979,
+  "configurations": [
+    {
+      "config": "frozen",
+      "idf": "frozen",
+      "trigger": null,
+      "candidate": false,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.9835903882415511,
+      "refits_total": 0,
+      "eligible": true
+    },
+    {
+      "config": "cumulative_always",
+      "idf": "cumulative",
+      "trigger": null,
+      "candidate": false,
+      "retention_clean": 0.8730429832052377,
+      "alarm_share_clean": 0.026666782596598614,
+      "max_extra_alarm_share_mild_drift": 0.07357733404245032,
+      "mean_alarm_share_after_severe_drift": 0.16655224097084562,
+      "refits_total": 161,
+      "eligible": false
+    },
+    {
+      "config": "fixed_always",
+      "idf": "fixed",
+      "trigger": null,
+      "candidate": false,
+      "retention_clean": 0.8733276401935668,
+      "alarm_share_clean": 0.0266754773414948,
+      "max_extra_alarm_share_mild_drift": 0.004979935212493354,
+      "mean_alarm_share_after_severe_drift": 0.18676691002272397,
+      "refits_total": 161,
+      "eligible": false
+    },
+    {
+      "config": "fixed_trig0.1",
+      "idf": "fixed",
+      "trigger": 0.1,
+      "candidate": true,
+      "retention_clean": 0.9487617421007686,
+      "alarm_share_clean": 0.02897958473898376,
+      "max_extra_alarm_share_mild_drift": 0.0079002079002079,
+      "mean_alarm_share_after_severe_drift": 0.18819320214669052,
+      "refits_total": 24,
+      "eligible": false
+    },
+    {
+      "config": "fixed_trig0.15",
+      "idf": "fixed",
+      "trigger": 0.15,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.19461876903737368,
+      "refits_total": 17,
+      "eligible": true
+    },
+    {
+      "config": "fixed_trig0.2",
+      "idf": "fixed",
+      "trigger": 0.2,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.19461876903737368,
+      "refits_total": 12,
+      "eligible": true
+    },
+    {
+      "config": "fixed_trig0.3",
+      "idf": "fixed",
+      "trigger": 0.3,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.20766329836097278,
+      "refits_total": 10,
+      "eligible": true
+    },
+    {
+      "config": "fixed_trig0.5",
+      "idf": "fixed",
+      "trigger": 0.5,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.22054344147367402,
+      "refits_total": 6,
+      "eligible": true
+    },
+    {
+      "config": "cumulative_trig0.1",
+      "idf": "cumulative",
+      "trigger": 0.1,
+      "candidate": true,
+      "retention_clean": 0.9487617421007686,
+      "alarm_share_clean": 0.02897958473898376,
+      "max_extra_alarm_share_mild_drift": 0.11741043368950346,
+      "mean_alarm_share_after_severe_drift": 0.1733936082773292,
+      "refits_total": 33,
+      "eligible": false
+    },
+    {
+      "config": "cumulative_trig0.15",
+      "idf": "cumulative",
+      "trigger": 0.15,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008925204274041483,
+      "mean_alarm_share_after_severe_drift": 0.17618817386259247,
+      "refits_total": 16,
+      "eligible": true
+    },
+    {
+      "config": "cumulative_trig0.2",
+      "idf": "cumulative",
+      "trigger": 0.2,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.18315041338297153,
+      "refits_total": 10,
+      "eligible": true
+    },
+    {
+      "config": "cumulative_trig0.3",
+      "idf": "cumulative",
+      "trigger": 0.3,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.19251559251559253,
+      "refits_total": 9,
+      "eligible": true
+    },
+    {
+      "config": "cumulative_trig0.5",
+      "idf": "cumulative",
+      "trigger": 0.5,
+      "candidate": true,
+      "retention_clean": 1.0,
+      "alarm_share_clean": 0.030544638820297013,
+      "max_extra_alarm_share_mild_drift": 0.008905864719818211,
+      "mean_alarm_share_after_severe_drift": 0.2288932940095731,
+      "refits_total": 4,
+      "eligible": true
+    }
+  ],
+  "chosen": {
+    "config": "cumulative_trig0.15",
+    "idf": "cumulative",
+    "trigger": 0.15,
+    "candidate": true,
+    "retention_clean": 1.0,
+    "alarm_share_clean": 0.030544638820297013,
+    "max_extra_alarm_share_mild_drift": 0.008925204274041483,
+    "mean_alarm_share_after_severe_drift": 0.17618817386259247,
+    "refits_total": 16,
+    "eligible": true
+  },
+  "commands": [
+    "python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf cumulative --trigger 0.15",
+    "python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf cumulative --trigger 0.15 --scenarios prevalence"
+  ]
+}

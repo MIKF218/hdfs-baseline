@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 
 # results/ is tracked on purpose: all outputs are versioned with the code
+
+# Group C: validation-period parse caches (large, rebuilt by select_memory.py)
+group_c/results/selection/cache/

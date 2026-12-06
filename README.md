@@ -11,28 +11,41 @@ conditions: the same data split, drift scenarios, detector and metrics.
 |---|---|---|---|---|
 | A | Drain3 template counts | PCA + Q-statistic, fixed | this folder (`src/`, `results/`) | done |
 | B | Sentence-BERT message embeddings | PCA + Q-statistic, fixed | [`group_b/`](group_b/README.md) | done |
-| C | Sentence-BERT message embeddings | online, updated without labels | to follow | planned |
+| C | Sentence-BERT message embeddings | PCA + Q-statistic, updated online without labels (3 versions) | [`group_c/`](group_c/README.md) | done |
 
-Groups B and C import group A's code for the split, drift injection and evaluation, so all groups are
-tested on exactly the same reworded log lines (checked by a fingerprint of the reworded lines).
+Groups B and C import group A's code for the split, drift injection and evaluation (group C also imports
+group B's representation and detector), so all groups are tested on exactly the same reworded log lines
+(checked by a fingerprint of the reworded lines).
 
-**Current stage (November 2026):** groups A and B are complete on HDFS, including no-drift baselines,
-sudden and gradual drift at three magnitudes, prevalence runs and robustness checks.
+**Current stage (December 2026):** groups A, B and C are complete on HDFS, including no-drift baselines,
+sudden and gradual drift at three magnitudes, prevalence runs and robustness checks. Group C was run in three
+versions: the main design, a post-hoc comparison with fixed message weights, and a follow-up design with
+triggered updating; every group C setting was chosen on the validation period without labels.
 
 ---
 
 ## Main results so far
 
-| Scenario | F1, group A | F1, group B |
-|---|---|---|
-| No drift | 0.979 | 0.851 |
-| Low or medium rewording (sudden or gradual) | 0.034–0.039 | 0.857–0.860 |
-| High rewording (sudden or gradual) | 0.034–0.036 | 0.034–0.039 |
+| Scenario | F1, group A | F1, group B | F1, group C main | F1, group C triggered |
+|---|---|---|---|---|
+| No drift | 0.979 | 0.851 | 0.544 | 0.851 |
+| Low or medium rewording (sudden or gradual) | 0.034–0.039 | 0.857–0.860 | 0.058–0.164 | 0.857–0.860 |
+| High rewording, sudden | 0.034 | 0.034 | 0.248 | 0.230 |
+| High rewording, gradual | 0.036 | 0.039 | 0.069 | 0.074 |
+
+| False-alarm rate after high-magnitude drift | Group A | Group B | Group C main | Group C triggered |
+|---|---|---|---|---|
+| Sudden | 100% | 100% | 3.8% (recovered from window 9) | 5.2% (recovered from window 15) |
+| Gradual | 100% | 100% | 16.5% (not recovered) | 16.5% (not recovered) |
 
 Group A flags every normal block once any common message is reworded in a way the parser does not absorb.
 Group B tolerates low and medium rewording but collapses at high magnitude, when reworded messages become
-closer in meaning to a different event. Neither fixed group recovers. Details: group A below,
-group B in [`group_b/README.md`](group_b/README.md).
+closer in meaning to a different event. Neither fixed group recovers. Group C, which keeps updating without
+labels, is the only group that recovers from sudden high-magnitude drift. Its main design (refit after every
+5,000 blocks) pays for that with half of the detections on clean data and a false-alarm burst under mild drift;
+triggered updating (refit only when more than 15% of recent blocks are flagged) keeps group B's results without
+drift and under mild drift. No group recovers from gradual high-magnitude drift. Details: group A below,
+group B in [`group_b/README.md`](group_b/README.md), group C in [`group_c/README.md`](group_c/README.md).
 
 ---
 
@@ -85,6 +98,13 @@ hdfs-baseline/
 │       ├── drift_maxweight/          robustness check (unseen messages at maximum weight)
 │       ├── figures/                  fig3_group_a_vs_b_fpr_over_time.png
 │       └── v1_invalid/               first run, failed the baseline check; kept for the record
+├── group_c/                          group C: semantic representation, online unsupervised detector
+│   ├── README.md                     group C design, design selection, recovery measures and commands
+│   ├── src/run_drift_c.py            group C drift scenarios (ungated, gated, frozen updates)
+│   ├── src/select_memory.py          design selection on the validation period (label-free)
+│   ├── src/select_trigger.py         trigger selection for the follow-up design (label-free)
+│   ├── src/compare_groups.py         recovery measures and comparison of groups A, B and C
+│   └── results/                      drift*/ (main, gated, frozen, fixed weights, triggered), selection/, comparison.csv, figures/
 ├── data/                             HDFS dataset (ignored by git, download from LogHub)
 │   ├── .gitkeep
 │   ├── HDFS.log
@@ -293,9 +313,29 @@ With plain Docker (PowerShell, one line), also mount group B's results folder:
 docker run --rm -v "${PWD}/data:/workspace/data" -v "${PWD}/results:/workspace/results" -v "${PWD}/group_b/results:/workspace/group_b/results" hdfs-baseline python group_b/src/run_drift_b.py --log data/HDFS.log --counts results/counts.csv
 ```
 
-## Group C
+## Group C: semantic representation, online unsupervised detector
 
-Semantic representation with an online detector updated without labels; to follow, in its own folder.
+Group C lives in [`group_c/`](group_c/README.md). It starts from group B's model and refits it, without
+labels, on all training blocks plus the 100,000 most recent blocks (memory chosen on the validation period).
+Three versions: the main design refits after every 5,000 completed blocks; a post-hoc comparison keeps group
+B's message weights fixed; the follow-up design refits only when more than 15% of the last 5,000 blocks were
+flagged (trigger chosen on the validation period). Run it from this folder after group B:
+
+```bash
+python group_c/src/select_memory.py --log data/HDFS.log --counts results/counts.csv
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --scenarios prevalence
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf fixed
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf fixed --scenarios prevalence
+python group_c/src/select_trigger.py --log data/HDFS.log --counts results/counts.csv
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf cumulative --trigger 0.15
+python group_c/src/run_drift_c.py --log data/HDFS.log --counts results/counts.csv --idf cumulative --trigger 0.15 --scenarios prevalence
+python group_c/src/compare_groups.py
+```
+
+`compare_groups.py` needs matplotlib (`pip install matplotlib`) for figures 4 and 5.
+
+With plain Docker, also mount `group_b/results` and `group_c/results` as for group B.
 
 ---
 

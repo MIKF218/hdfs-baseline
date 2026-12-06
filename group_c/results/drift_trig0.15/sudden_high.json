@@ -1,0 +1,773 @@
+{
+  "group": "C",
+  "update_mode": "ungated",
+  "scenario": {
+    "name": "sudden_high",
+    "type": "sudden",
+    "level": "high",
+    "prevalence": 1.0,
+    "subset_seed": null,
+    "statements": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13"
+    ]
+  },
+  "settings": {
+    "embedder": "sbert",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "masking": "drain3 + file paths",
+    "block_vector": "TF-IDF-weighted sum of L2-normalised message embeddings",
+    "update_mode": "ungated",
+    "update_every_blocks": 5000,
+    "memory": "anchored",
+    "fit_window_blocks": 100000,
+    "trigger": 0.15,
+    "idf": "cumulative over training blocks + test blocks used for updates",
+    "unseen_weight": "nearest seen message (until the message has been seen)",
+    "score": "SPE / Q of the model in force when the block completed; > 1 = anomaly",
+    "onset": 0.25,
+    "ramp": 0.5,
+    "onset_test_line": 540859,
+    "ramp_lines": 1081718,
+    "test_period_lines": 2163436,
+    "gradual_seed": 0,
+    "window_blocks": 5000,
+    "initial_q_threshold": 19.229774473008153,
+    "initial_pca_components": 3
+  },
+  "drift_matches_group_a": true,
+  "drift_matches_group_b": true,
+  "frozen_matches_group_b": null,
+  "parser": {
+    "lines_parsed": 2163436,
+    "eligible_lines_after_onset": 1620226,
+    "lines_reworded": 1620226,
+    "parse_seconds": 158.9,
+    "reworded_lines_sha1": "8ee2ddf30e0f5e38e6a31020b680b9df6e6694d4",
+    "new_messages": [
+      "Acknowledgement handler <NUM> assigned to <BLK> has stopped (terminating)",
+      "Finished receiving <NUM> bytes for <BLK> sent by /<IP>",
+      "Incoming transfer of <BLK> has started with sender /<IP> and receiver /<IP>",
+      "Replica of <BLK> with <NUM> bytes registered on datanode <IP>",
+      "New storage block <BLK> reserved for file <PATH>",
+      "Integrity scan passed: no corruption found in <BLK>",
+      "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP>",
+      "Background copy of <BLK> from <IP> towards <IP> has been started",
+      "Block <BLK> was successfully sent from <IP> to /<IP>",
+      "Transfer of <BLK> completed: <NUM> bytes moved from /<IP> to /<IP>",
+      "Block file <PATH> for <BLK> is being deleted from disk",
+      "Acknowledgement handler <NUM> assigned to <BLK> has stopped (Interrupted.)",
+      "Background copy of <BLK> from <IP> towards <IP>, <IP> has been started",
+      "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP> <IP>",
+      "Scheduled removal of <BLK> from datanode <IP> (block invalidated)",
+      "Read request for <BLK> completed by <IP> for client /<IP>"
+    ],
+    "initial_unseen_message_weights": {
+      "Adding an already existing block <BLK>": {
+        "nearest_training_message": "BLOCK* Removing block <BLK> from neededReplications as it does not belong to any file.",
+        "cosine": 0.668,
+        "weight": 12.142
+      },
+      "Exception in receiveBlock for block <BLK> java.io.IOException: Broken pipe": {
+        "nearest_training_message": "writeBlock <BLK> received exception java.io.IOException: Broken pipe",
+        "cosine": 0.883,
+        "weight": 12.653
+      },
+      "PacketResponder <BLK> <NUM> Exception java.io.IOException: The stream is closed": {
+        "nearest_training_message": "PacketResponder <BLK> <NUM> Exception java.io.IOException: Broken pipe",
+        "cosine": 0.835,
+        "weight": 12.142
+      },
+      "Acknowledgement handler <NUM> assigned to <BLK> has stopped (terminating)": {
+        "nearest_training_message": "PacketResponder <NUM> for block <BLK> terminating",
+        "cosine": 0.61,
+        "weight": 1.012
+      },
+      "Finished receiving <NUM> bytes for <BLK> sent by /<IP>": {
+        "nearest_training_message": "Received block <BLK> of size <NUM> from /<IP>",
+        "cosine": 0.762,
+        "weight": 1.012
+      },
+      "Incoming transfer of <BLK> has started with sender /<IP> and receiver /<IP>": {
+        "nearest_training_message": "<IP>:Transmitted block <BLK> to /<IP>",
+        "cosine": 0.717,
+        "weight": 5.799
+      },
+      "Replica of <BLK> with <NUM> bytes registered on datanode <IP>": {
+        "nearest_training_message": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "cosine": 0.773,
+        "weight": 5.814
+      },
+      "New storage block <BLK> reserved for file <PATH>": {
+        "nearest_training_message": "Deleting block <BLK> file <PATH>",
+        "cosine": 0.674,
+        "weight": 1.08
+      },
+      "Integrity scan passed: no corruption found in <BLK>": {
+        "nearest_training_message": "Verification succeeded for <BLK>",
+        "cosine": 0.729,
+        "weight": 2.514
+      },
+      "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP>": {
+        "nearest_training_message": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "cosine": 0.816,
+        "weight": 5.814
+      },
+      "Background copy of <BLK> from <IP> towards <IP> has been started": {
+        "nearest_training_message": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+        "cosine": 0.662,
+        "weight": 9.447
+      },
+      "Block <BLK> was successfully sent from <IP> to /<IP>": {
+        "nearest_training_message": "<IP>:Transmitted block <BLK> to /<IP>",
+        "cosine": 0.839,
+        "weight": 5.799
+      },
+      "Transfer of <BLK> completed: <NUM> bytes moved from /<IP> to /<IP>": {
+        "nearest_training_message": "<IP>:Transmitted block <BLK> to /<IP>",
+        "cosine": 0.702,
+        "weight": 5.799
+      },
+      "Block file <PATH> for <BLK> is being deleted from disk": {
+        "nearest_training_message": "Deleting block <BLK> file <PATH>",
+        "cosine": 0.905,
+        "weight": 1.08
+      },
+      "Acknowledgement handler <NUM> assigned to <BLK> has stopped (Interrupted.)": {
+        "nearest_training_message": "PacketResponder <NUM> for block <BLK> Interrupted.",
+        "cosine": 0.613,
+        "weight": 10.616
+      },
+      "Background copy of <BLK> from <IP> towards <IP>, <IP> has been started": {
+        "nearest_training_message": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+        "cosine": 0.671,
+        "weight": 9.447
+      },
+      "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP> <IP>": {
+        "nearest_training_message": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "cosine": 0.816,
+        "weight": 5.814
+      },
+      "Scheduled removal of <BLK> from datanode <IP> (block invalidated)": {
+        "nearest_training_message": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "cosine": 0.666,
+        "weight": 5.814
+      },
+      "Read request for <BLK> completed by <IP> for client /<IP>": {
+        "nearest_training_message": "<IP> Served block <BLK> to /<IP>",
+        "cosine": 0.755,
+        "weight": 1.921
+      }
+    }
+  },
+  "updates": [
+    {
+      "model": 0,
+      "status": "initial model = group B's model (all training blocks)",
+      "fitted_after_test_blocks": 0,
+      "fitted_at_test_line": null,
+      "h0": 0.1651867129597192,
+      "pca_components": 3,
+      "q_threshold": 19.229774473008153
+    },
+    {
+      "fitted_after_test_blocks": 5000,
+      "fitted_at_test_line": 359965,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0248,
+      "status": "not triggered (alarm share 0.025 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 10000,
+      "fitted_at_test_line": 433673,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0126,
+      "status": "not triggered (alarm share 0.013 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 15000,
+      "fitted_at_test_line": 503243,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0146,
+      "status": "not triggered (alarm share 0.015 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 20000,
+      "fitted_at_test_line": 570907,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.4458,
+      "window_test_blocks": 20000,
+      "window_training_blocks": 345036,
+      "window_anomalous_share_report_only": 0.03139,
+      "idf_history_blocks": 365036,
+      "messages_seen_so_far": 62,
+      "h0": 0.1408,
+      "model": 1,
+      "status": "refitted",
+      "pca_components": 4,
+      "q_threshold": 17.614275081182633
+    },
+    {
+      "fitted_after_test_blocks": 25000,
+      "fitted_at_test_line": 637970,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0246,
+      "status": "not triggered (alarm share 0.025 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 30000,
+      "fitted_at_test_line": 704902,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0244,
+      "status": "not triggered (alarm share 0.024 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 35000,
+      "fitted_at_test_line": 786050,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.03,
+      "status": "not triggered (alarm share 0.030 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 40000,
+      "fitted_at_test_line": 1001378,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.978,
+      "window_test_blocks": 40000,
+      "window_training_blocks": 345036,
+      "window_anomalous_share_report_only": 0.03041,
+      "idf_history_blocks": 385036,
+      "messages_seen_so_far": 66,
+      "h0": 0.1254,
+      "model": 2,
+      "status": "refitted",
+      "pca_components": 4,
+      "q_threshold": 26.00497933408042
+    },
+    {
+      "fitted_after_test_blocks": 45000,
+      "fitted_at_test_line": 1051094,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.335,
+      "window_test_blocks": 45000,
+      "window_training_blocks": 345036,
+      "window_anomalous_share_report_only": 0.03039,
+      "idf_history_blocks": 390036,
+      "messages_seen_so_far": 66,
+      "h0": 0.121,
+      "model": 3,
+      "status": "refitted",
+      "pca_components": 4,
+      "q_threshold": 26.948214404379442
+    },
+    {
+      "fitted_after_test_blocks": 50000,
+      "fitted_at_test_line": 1119397,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0346,
+      "status": "not triggered (alarm share 0.035 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 55000,
+      "fitted_at_test_line": 1181388,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.1196,
+      "status": "not triggered (alarm share 0.120 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 60000,
+      "fitted_at_test_line": 1246581,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.031,
+      "status": "not triggered (alarm share 0.031 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 65000,
+      "fitted_at_test_line": 1311355,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0312,
+      "status": "not triggered (alarm share 0.031 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 70000,
+      "fitted_at_test_line": 1375865,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0334,
+      "status": "not triggered (alarm share 0.033 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 75000,
+      "fitted_at_test_line": 1442427,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0408,
+      "status": "not triggered (alarm share 0.041 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 80000,
+      "fitted_at_test_line": 2073713,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.3146,
+      "window_test_blocks": 80000,
+      "window_training_blocks": 345036,
+      "window_anomalous_share_report_only": 0.02987,
+      "idf_history_blocks": 425036,
+      "messages_seen_so_far": 67,
+      "h0": 0.086,
+      "model": 4,
+      "status": "refitted",
+      "pca_components": 5,
+      "q_threshold": 28.92525989401454
+    },
+    {
+      "fitted_after_test_blocks": 85000,
+      "fitted_at_test_line": 2100437,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0026,
+      "status": "not triggered (alarm share 0.003 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 90000,
+      "fitted_at_test_line": 2115899,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0034,
+      "status": "not triggered (alarm share 0.003 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 95000,
+      "fitted_at_test_line": 2129009,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.004,
+      "status": "not triggered (alarm share 0.004 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 100000,
+      "fitted_at_test_line": 2140309,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0036,
+      "status": "not triggered (alarm share 0.004 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 105000,
+      "fitted_at_test_line": 2149614,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0038,
+      "status": "not triggered (alarm share 0.004 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 110000,
+      "fitted_at_test_line": 2157434,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0054,
+      "status": "not triggered (alarm share 0.005 <= 0.15): model unchanged"
+    },
+    {
+      "fitted_after_test_blocks": 115000,
+      "fitted_at_test_line": 2163413,
+      "blocks_used": 5000,
+      "blocks_not_used": 0,
+      "chunk_alarm_share": 0.0064,
+      "status": "not triggered (alarm share 0.006 <= 0.15): model unchanged"
+    }
+  ],
+  "blocks_scored_per_model": [
+    20000,
+    20000,
+    5000,
+    35000,
+    35013
+  ],
+  "blocks_scored": 115013,
+  "overall": {
+    "precision": 0.13049679106251486,
+    "recall": 0.9809410363311495,
+    "f1": 0.23034965034965035,
+    "fpr": 0.09682884218328128,
+    "tp": 1647,
+    "fp": 10974,
+    "fn": 32,
+    "tn": 102360,
+    "blocks": 115013,
+    "anomalous_blocks": 1679,
+    "normal_blocks_with_unknown_feature": 0,
+    "pr_auc": 0.10428046825233644,
+    "roc_auc": 0.9303299529692359
+  },
+  "by_phase": {
+    "before_onset": {
+      "precision": 0.9787985865724381,
+      "recall": 1.0,
+      "f1": 0.9892857142857143,
+      "fpr": 0.00034277879341864715,
+      "tp": 277,
+      "fp": 6,
+      "fn": 0,
+      "tn": 17498,
+      "blocks": 17781,
+      "anomalous_blocks": 277,
+      "normal_blocks_with_unknown_feature": 0,
+      "pr_auc": 0.970591706058579,
+      "roc_auc": 0.9997349754816227
+    },
+    "spanning_onset": {
+      "precision": 0.03473907766990291,
+      "recall": 1.0,
+      "f1": 0.06714557982700484,
+      "fpr": 0.9922033369717761,
+      "tp": 229,
+      "fp": 6363,
+      "fn": 0,
+      "tn": 50,
+      "blocks": 6642,
+      "anomalous_blocks": 229,
+      "normal_blocks_with_unknown_feature": 0,
+      "pr_auc": 0.2119706923055428,
+      "roc_auc": 0.39484344368732455
+    },
+    "after_onset": {
+      "precision": 0.1985729202923773,
+      "recall": 0.9727195225916454,
+      "f1": 0.32981644746350625,
+      "fpr": 0.05150027399711464,
+      "tp": 1141,
+      "fp": 4605,
+      "fn": 32,
+      "tn": 84812,
+      "blocks": 90590,
+      "anomalous_blocks": 1173,
+      "normal_blocks_with_unknown_feature": 0,
+      "pr_auc": 0.17396235400252946,
+      "roc_auc": 0.9648423808441957
+    }
+  },
+  "by_exposure": {
+    "with_reworded_lines": {
+      "precision": 0.11103906629923813,
+      "recall": 0.9771754636233951,
+      "f1": 0.19941775836972342,
+      "fpr": 0.11445267661483878,
+      "tp": 1370,
+      "fp": 10968,
+      "fn": 32,
+      "tn": 84862,
+      "blocks": 97232,
+      "anomalous_blocks": 1402,
+      "normal_blocks_with_unknown_feature": 0,
+      "pr_auc": 0.09441422293437694,
+      "roc_auc": 0.9187828601022108
+    },
+    "without_reworded_lines": {
+      "precision": 0.9787985865724381,
+      "recall": 1.0,
+      "f1": 0.9892857142857143,
+      "fpr": 0.00034277879341864715,
+      "tp": 277,
+      "fp": 6,
+      "fn": 0,
+      "tn": 17498,
+      "blocks": 17781,
+      "anomalous_blocks": 277,
+      "normal_blocks_with_unknown_feature": 0,
+      "pr_auc": 0.970591706058579,
+      "roc_auc": 0.9997349754816227
+    }
+  },
+  "windows": [
+    {
+      "window": 0,
+      "first_test_line": 0,
+      "blocks": 5000,
+      "anomalous": 237,
+      "fpr": 0.8597522569808944,
+      "recall": 1.0,
+      "f1": 0.10374261326329612,
+      "precision": 0.054709141274238225,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 1,
+      "first_test_line": 64776,
+      "blocks": 5000,
+      "anomalous": 108,
+      "fpr": 0.24059689288634506,
+      "recall": 1.0,
+      "f1": 0.15506101938262745,
+      "precision": 0.0840466926070039,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 2,
+      "first_test_line": 346851,
+      "blocks": 5000,
+      "anomalous": 51,
+      "fpr": 0.05455647605576884,
+      "recall": 1.0,
+      "f1": 0.27419354838709675,
+      "precision": 0.1588785046728972,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 3,
+      "first_test_line": 415789,
+      "blocks": 5000,
+      "anomalous": 73,
+      "fpr": 0.05013192612137203,
+      "recall": 1.0,
+      "f1": 0.3715012722646311,
+      "precision": 0.228125,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 4,
+      "first_test_line": 483542,
+      "blocks": 5000,
+      "anomalous": 46,
+      "fpr": 0.23153007670569237,
+      "recall": 1.0,
+      "f1": 0.07425343018563357,
+      "precision": 0.038558256496227995,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 5,
+      "first_test_line": 548316,
+      "blocks": 5000,
+      "anomalous": 57,
+      "fpr": 0.2990086991705442,
+      "recall": 1.0,
+      "f1": 0.07160804020100502,
+      "precision": 0.03713355048859935,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 6,
+      "first_test_line": 613268,
+      "blocks": 5000,
+      "anomalous": 43,
+      "fpr": 0.04115392374420012,
+      "recall": 1.0,
+      "f1": 0.29655172413793107,
+      "precision": 0.17408906882591094,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 7,
+      "first_test_line": 678208,
+      "blocks": 5000,
+      "anomalous": 63,
+      "fpr": 0.04840996556613328,
+      "recall": 0.9682539682539683,
+      "f1": 0.33608815426997246,
+      "precision": 0.20333333333333334,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 8,
+      "first_test_line": 743016,
+      "blocks": 5000,
+      "anomalous": 81,
+      "fpr": 0.26773734498881885,
+      "recall": 0.9135802469135802,
+      "f1": 0.10054347826086955,
+      "precision": 0.053199137311286844,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 9,
+      "first_test_line": 1020589,
+      "blocks": 5000,
+      "anomalous": 59,
+      "fpr": 0.04229912973082372,
+      "recall": 1.0,
+      "f1": 0.3608562691131499,
+      "precision": 0.22014925373134328,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 10,
+      "first_test_line": 1088377,
+      "blocks": 5000,
+      "anomalous": 43,
+      "fpr": 0.026830744401855962,
+      "recall": 1.0,
+      "f1": 0.3926940639269406,
+      "precision": 0.24431818181818182,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 11,
+      "first_test_line": 1159103,
+      "blocks": 5000,
+      "anomalous": 36,
+      "fpr": 0.02719580983078163,
+      "recall": 1.0,
+      "f1": 0.34782608695652173,
+      "precision": 0.21052631578947367,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 12,
+      "first_test_line": 1224101,
+      "blocks": 5000,
+      "anomalous": 39,
+      "fpr": 0.02116508768393469,
+      "recall": 1.0,
+      "f1": 0.4262295081967213,
+      "precision": 0.2708333333333333,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 13,
+      "first_test_line": 1289136,
+      "blocks": 5000,
+      "anomalous": 47,
+      "fpr": 0.017161316373914798,
+      "recall": 1.0,
+      "f1": 0.5251396648044694,
+      "precision": 0.3560606060606061,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 14,
+      "first_test_line": 1353932,
+      "blocks": 5000,
+      "anomalous": 47,
+      "fpr": 0.017363214213607914,
+      "recall": 1.0,
+      "f1": 0.5222222222222223,
+      "precision": 0.3533834586466165,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 15,
+      "first_test_line": 1418913,
+      "blocks": 5000,
+      "anomalous": 78,
+      "fpr": 0.007923608289313287,
+      "recall": 0.7051282051282052,
+      "f1": 0.6395348837209303,
+      "precision": 0.5851063829787234,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 16,
+      "first_test_line": 1491843,
+      "blocks": 5000,
+      "anomalous": 61,
+      "fpr": 0.0008098805426199635,
+      "recall": 1.0,
+      "f1": 0.9682539682539683,
+      "precision": 0.9384615384615385,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 17,
+      "first_test_line": 1556642,
+      "blocks": 5000,
+      "anomalous": 75,
+      "fpr": 0.0004060913705583756,
+      "recall": 1.0,
+      "f1": 0.9868421052631579,
+      "precision": 0.974025974025974,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 18,
+      "first_test_line": 1621225,
+      "blocks": 5000,
+      "anomalous": 86,
+      "fpr": 0.0002035002035002035,
+      "recall": 1.0,
+      "f1": 0.9942196531791908,
+      "precision": 0.9885057471264368,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 19,
+      "first_test_line": 1686012,
+      "blocks": 5000,
+      "anomalous": 100,
+      "fpr": 0.00020408163265306123,
+      "recall": 1.0,
+      "f1": 0.9950248756218906,
+      "precision": 0.9900990099009901,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 20,
+      "first_test_line": 1750600,
+      "blocks": 5000,
+      "anomalous": 86,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 21,
+      "first_test_line": 1815093,
+      "blocks": 5000,
+      "anomalous": 89,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 22,
+      "first_test_line": 1879854,
+      "blocks": 5000,
+      "anomalous": 73,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "normal_blocks_with_unknown": 0
+    },
+    {
+      "window": 23,
+      "first_test_line": 1948467,
+      "blocks": 13,
+      "anomalous": 1,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "normal_blocks_with_unknown": 0
+    }
+  ]
+}

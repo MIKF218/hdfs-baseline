@@ -1,0 +1,66 @@
+{
+  "criterion": "eligible if clean alarm rate <= frozen model's; choose lowest mean alarm rate after drift onset (sudden_high, gradual_high); differences < 0.001 are ties, ties go to the smaller memory. No labels and no test data are used.",
+  "frozen_clean_alarm_rate": 0.030544638820297013,
+  "candidates": [
+    {
+      "memory": "sliding",
+      "fit_window": 20000,
+      "clean_alarm_rate": 0.06876673738392515,
+      "eligible": false,
+      "mean_alarm_rate_after_drift_onset": 0.07708262824541895
+    },
+    {
+      "memory": "sliding",
+      "fit_window": 50000,
+      "clean_alarm_rate": 0.03692658157409662,
+      "eligible": false,
+      "mean_alarm_rate_after_drift_onset": 0.08514722235652468
+    },
+    {
+      "memory": "sliding",
+      "fit_window": 100000,
+      "clean_alarm_rate": 0.03324870448301047,
+      "eligible": false,
+      "mean_alarm_rate_after_drift_onset": 0.38181114925300974
+    },
+    {
+      "memory": "sliding",
+      "fit_window": 200000,
+      "clean_alarm_rate": 0.028701352902305848,
+      "eligible": true,
+      "mean_alarm_rate_after_drift_onset": 0.3521152637431707
+    },
+    {
+      "memory": "anchored",
+      "fit_window": 20000,
+      "clean_alarm_rate": 0.02788404688206448,
+      "eligible": true,
+      "mean_alarm_rate_after_drift_onset": 0.23232606488420443
+    },
+    {
+      "memory": "anchored",
+      "fit_window": 50000,
+      "clean_alarm_rate": 0.027049351372030746,
+      "eligible": true,
+      "mean_alarm_rate_after_drift_onset": 0.17625586230237394
+    },
+    {
+      "memory": "anchored",
+      "fit_window": 100000,
+      "clean_alarm_rate": 0.026666782596598614,
+      "eligible": true,
+      "mean_alarm_rate_after_drift_onset": 0.16655224097084562
+    },
+    {
+      "memory": "anchored",
+      "fit_window": 200000,
+      "clean_alarm_rate": 0.026571140402740584,
+      "eligible": true,
+      "mean_alarm_rate_after_drift_onset": 0.1664990571967316
+    }
+  ],
+  "chosen": {
+    "memory": "anchored",
+    "fit_window": 100000
+  }
+}

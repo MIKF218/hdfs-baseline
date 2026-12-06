@@ -1,0 +1,488 @@
+{
+ "low": [
+  {
+   "st": "S01",
+   "cos": 0.9385296092805706,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0,
+   "w_true": 1.0,
+   "nn": "Receiving block <BLK> src: /<IP> dest: /<IP>",
+   "m": "Receiving block <BLK> source: /<IP> dest: /<IP>"
+  },
+  {
+   "st": "S02",
+   "cos": 0.9640727537919924,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0,
+   "w_true": 1.0,
+   "nn": "BLOCK* NameSystem.allocateBlock: <PATH> <BLK>",
+   "m": "BLOCK* NameSystem.allocateBlock: file <PATH> <BLK>"
+  },
+  {
+   "st": "S03",
+   "cos": 0.9678540834636089,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123265204100136,
+   "w_true": 1.0123265204100136,
+   "nn": "PacketResponder <NUM> for block <BLK> terminating",
+   "m": "PacketResponder <NUM> for block <BLK> is terminating"
+  },
+  {
+   "st": "S03",
+   "cos": 0.9594719435629673,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 10.615912720710677,
+   "w_true": 10.615912720710677,
+   "nn": "PacketResponder <NUM> for block <BLK> Interrupted.",
+   "m": "PacketResponder <NUM> for block <BLK> is Interrupted."
+  },
+  {
+   "st": "S04",
+   "cos": 0.9938805874412726,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123881402187478,
+   "w_true": 1.0123881402187478,
+   "nn": "Received block <BLK> of size <NUM> from /<IP>",
+   "m": "Received block <BLK> with size <NUM> from /<IP>"
+  },
+  {
+   "st": "S05",
+   "cos": 0.9966323813199379,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123881402187478,
+   "w_true": 1.0123881402187478,
+   "nn": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>",
+   "m": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> was added to <BLK> size <NUM>"
+  },
+  {
+   "st": "S06",
+   "cos": 0.9485457125538054,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.799143627982781,
+   "w_true": 5.799143627982781,
+   "nn": "Received block <BLK> src: /<IP> dest: /<IP> of size <NUM>",
+   "m": "Received block <BLK> source: /<IP> dest: /<IP> of size <NUM>"
+  },
+  {
+   "st": "S07",
+   "cos": 0.8500318616809899,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.799143627982781,
+   "w_true": 5.799143627982781,
+   "nn": "<IP>:Transmitted block <BLK> to /<IP>",
+   "m": "<IP>:Sent block <BLK> to /<IP>"
+  },
+  {
+   "st": "S08",
+   "cos": 0.9494469478731544,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.9206315591764802,
+   "w_true": 1.9206315591764802,
+   "nn": "<IP> Served block <BLK> to /<IP>",
+   "m": "<IP> Served block <BLK> to client /<IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.9866932996451521,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 5.813675161379718,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "BLOCK* ask <IP> to replicate <BLK> to target datanode(s) <IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.9876883235374873,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 9.447341843435657,
+   "w_true": 9.447341843435657,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP> <IP>",
+   "m": "BLOCK* ask <IP> to replicate <BLK> to target datanode(s) <IP> <IP>"
+  },
+  {
+   "st": "S10",
+   "cos": 0.9882477242690393,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 5.813675161379718,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>",
+   "m": "<IP> Starting a thread to transfer block <BLK> to <IP>"
+  },
+  {
+   "st": "S10",
+   "cos": 0.989327588481591,
+   "exact": false,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 9.447341843435657,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>",
+   "m": "<IP> Starting a thread to transfer block <BLK> to <IP>, <IP>"
+  },
+  {
+   "st": "S11",
+   "cos": 0.9120171063853859,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 2.513589595259533,
+   "w_true": 2.513589595259533,
+   "nn": "Verification succeeded for <BLK>",
+   "m": "Verification succeeded for block <BLK>"
+  },
+  {
+   "st": "S12",
+   "cos": 0.9879008341284901,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.080095118885152,
+   "w_true": 1.080095118885152,
+   "nn": "Deleting block <BLK> file <PATH>",
+   "m": "Deleting block <BLK> at file <PATH>"
+  },
+  {
+   "st": "S13",
+   "cos": 0.9937492165947983,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0826857694740348,
+   "w_true": 1.0826857694740348,
+   "nn": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+   "m": "BLOCK* NameSystem.delete: <BLK> was added to invalidSet of <IP>"
+  }
+ ],
+ "medium": [
+  {
+   "st": "S01",
+   "cos": 0.8323904542940164,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0,
+   "w_true": 1.0,
+   "nn": "Receiving block <BLK> src: /<IP> dest: /<IP>",
+   "m": "Started receiving block <BLK> from /<IP> to /<IP>"
+  },
+  {
+   "st": "S02",
+   "cos": 0.9749791796610392,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0,
+   "w_true": 1.0,
+   "nn": "BLOCK* NameSystem.allocateBlock: <PATH> <BLK>",
+   "m": "BLOCK* NameSystem.allocateBlock: new block for <PATH> <BLK>"
+  },
+  {
+   "st": "S03",
+   "cos": 0.7520291676068558,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123265204100136,
+   "w_true": 1.0123265204100136,
+   "nn": "PacketResponder <NUM> for block <BLK> terminating",
+   "m": "Responder thread <NUM> of block <BLK> terminating"
+  },
+  {
+   "st": "S03",
+   "cos": 0.7991358752365987,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 10.615912720710677,
+   "w_true": 10.615912720710677,
+   "nn": "PacketResponder <NUM> for block <BLK> Interrupted.",
+   "m": "Responder thread <NUM> of block <BLK> Interrupted."
+  },
+  {
+   "st": "S04",
+   "cos": 0.9387640033808111,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123881402187478,
+   "w_true": 1.0123881402187478,
+   "nn": "Received block <BLK> of size <NUM> from /<IP>",
+   "m": "Block <BLK> received, size <NUM>, from /<IP>"
+  },
+  {
+   "st": "S05",
+   "cos": 0.9614815961927694,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123881402187478,
+   "w_true": 1.0123881402187478,
+   "nn": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>",
+   "m": "BLOCK* NameSystem.addStoredBlock: block map updated: <IP> now stores <BLK> size <NUM>"
+  },
+  {
+   "st": "S06",
+   "cos": 0.927433621818764,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 1.0123881402187478,
+   "w_true": 5.799143627982781,
+   "nn": "Received block <BLK> of size <NUM> from /<IP>",
+   "m": "Finished receiving block <BLK> from /<IP> to /<IP>, size <NUM>"
+  },
+  {
+   "st": "S07",
+   "cos": 0.9131502194201571,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.799143627982781,
+   "w_true": 5.799143627982781,
+   "nn": "<IP>:Transmitted block <BLK> to /<IP>",
+   "m": "<IP> has transmitted the block <BLK> to /<IP>"
+  },
+  {
+   "st": "S08",
+   "cos": 0.8795859788920937,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.9206315591764802,
+   "w_true": 1.9206315591764802,
+   "nn": "<IP> Served block <BLK> to /<IP>",
+   "m": "<IP> finished serving block <BLK> to reader /<IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.8882187313782368,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 5.813675161379718,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "BLOCK* requesting <IP> to make a copy of <BLK> on datanode(s) <IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.888361304094976,
+   "exact": false,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 9.447341843435657,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "BLOCK* requesting <IP> to make a copy of <BLK> on datanode(s) <IP> <IP>"
+  },
+  {
+   "st": "S10",
+   "cos": 0.9574752205773395,
+   "exact": false,
+   "same_stmt": true,
+   "w_given": 9.447341843435657,
+   "w_true": 5.813675161379718,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+   "m": "<IP> launching transfer thread for block <BLK> to <IP>"
+  },
+  {
+   "st": "S10",
+   "cos": 0.9574543831942974,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 9.447341843435657,
+   "w_true": 9.447341843435657,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+   "m": "<IP> launching transfer thread for block <BLK> to <IP>, <IP>"
+  },
+  {
+   "st": "S11",
+   "cos": 0.8748726729679618,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 2.513589595259533,
+   "w_true": 2.513589595259533,
+   "nn": "Verification succeeded for <BLK>",
+   "m": "Verification of block <BLK> succeeded"
+  },
+  {
+   "st": "S12",
+   "cos": 0.8812176460214122,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.080095118885152,
+   "w_true": 1.080095118885152,
+   "nn": "Deleting block <BLK> file <PATH>",
+   "m": "Removing block <BLK> stored in <PATH>"
+  },
+  {
+   "st": "S13",
+   "cos": 0.97572962187332,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0826857694740348,
+   "w_true": 1.0826857694740348,
+   "nn": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+   "m": "BLOCK* NameSystem.delete: <BLK> is marked as invalid on <IP>"
+  }
+ ],
+ "high": [
+  {
+   "st": "S01",
+   "cos": 0.7172601652273002,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 5.799143627982781,
+   "w_true": 1.0,
+   "nn": "<IP>:Transmitted block <BLK> to /<IP>",
+   "m": "Incoming transfer of <BLK> has started with sender /<IP> and receiver /<IP>"
+  },
+  {
+   "st": "S02",
+   "cos": 0.6743396838661904,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 1.080095118885152,
+   "w_true": 1.0,
+   "nn": "Deleting block <BLK> file <PATH>",
+   "m": "New storage block <BLK> reserved for file <PATH>"
+  },
+  {
+   "st": "S03",
+   "cos": 0.6104574062833324,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123265204100136,
+   "w_true": 1.0123265204100136,
+   "nn": "PacketResponder <NUM> for block <BLK> terminating",
+   "m": "Acknowledgement handler <NUM> assigned to <BLK> has stopped (terminating)"
+  },
+  {
+   "st": "S03",
+   "cos": 0.6132698230004008,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 10.615912720710677,
+   "w_true": 10.615912720710677,
+   "nn": "PacketResponder <NUM> for block <BLK> Interrupted.",
+   "m": "Acknowledgement handler <NUM> assigned to <BLK> has stopped (Interrupted.)"
+  },
+  {
+   "st": "S04",
+   "cos": 0.7615150413523477,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.0123881402187478,
+   "w_true": 1.0123881402187478,
+   "nn": "Received block <BLK> of size <NUM> from /<IP>",
+   "m": "Finished receiving <NUM> bytes for <BLK> sent by /<IP>"
+  },
+  {
+   "st": "S05",
+   "cos": 0.7734963099912265,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 5.813675161379718,
+   "w_true": 1.0123881402187478,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "Replica of <BLK> with <NUM> bytes registered on datanode <IP>"
+  },
+  {
+   "st": "S06",
+   "cos": 0.7024084777842985,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 5.799143627982781,
+   "w_true": 5.799143627982781,
+   "nn": "<IP>:Transmitted block <BLK> to /<IP>",
+   "m": "Transfer of <BLK> completed: <NUM> bytes moved from /<IP> to /<IP>"
+  },
+  {
+   "st": "S07",
+   "cos": 0.8386024517517888,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.799143627982781,
+   "w_true": 5.799143627982781,
+   "nn": "<IP>:Transmitted block <BLK> to /<IP>",
+   "m": "Block <BLK> was successfully sent from <IP> to /<IP>"
+  },
+  {
+   "st": "S08",
+   "cos": 0.7554496705209802,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.9206315591764802,
+   "w_true": 1.9206315591764802,
+   "nn": "<IP> Served block <BLK> to /<IP>",
+   "m": "Read request for <BLK> completed by <IP> for client /<IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.8163252378156476,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 5.813675161379718,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP>"
+  },
+  {
+   "st": "S09",
+   "cos": 0.8157931781233675,
+   "exact": false,
+   "same_stmt": true,
+   "w_given": 5.813675161379718,
+   "w_true": 9.447341843435657,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "Replication scheduled: datanode <IP> will send a copy of <BLK> onto <IP> <IP>"
+  },
+  {
+   "st": "S10",
+   "cos": 0.6617533911103627,
+   "exact": false,
+   "same_stmt": true,
+   "w_given": 9.447341843435657,
+   "w_true": 5.813675161379718,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+   "m": "Background copy of <BLK> from <IP> towards <IP> has been started"
+  },
+  {
+   "st": "S10",
+   "cos": 0.670797876665002,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 9.447341843435657,
+   "w_true": 9.447341843435657,
+   "nn": "<IP> Starting thread to transfer block <BLK> to <IP>, <IP>",
+   "m": "Background copy of <BLK> from <IP> towards <IP>, <IP> has been started"
+  },
+  {
+   "st": "S11",
+   "cos": 0.7292043626561815,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 2.513589595259533,
+   "w_true": 2.513589595259533,
+   "nn": "Verification succeeded for <BLK>",
+   "m": "Integrity scan passed: no corruption found in <BLK>"
+  },
+  {
+   "st": "S12",
+   "cos": 0.90498988129569,
+   "exact": true,
+   "same_stmt": true,
+   "w_given": 1.080095118885152,
+   "w_true": 1.080095118885152,
+   "nn": "Deleting block <BLK> file <PATH>",
+   "m": "Block file <PATH> for <BLK> is being deleted from disk"
+  },
+  {
+   "st": "S13",
+   "cos": 0.666224350320342,
+   "exact": false,
+   "same_stmt": false,
+   "w_given": 5.813675161379718,
+   "w_true": 1.0826857694740348,
+   "nn": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+   "m": "Scheduled removal of <BLK> from datanode <IP> (block invalidated)"
+  }
+ ]
+}
